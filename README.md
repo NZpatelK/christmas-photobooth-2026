@@ -1,4 +1,4 @@
-# Santa Photobooth 🎄 — by Karan Patel NZ 1
+# Santa Photobooth 🎄 — by Karan Patel NZ
 
 © 2026 Karan Patel NZ. All rights reserved. See [LICENSE](LICENSE).
 
