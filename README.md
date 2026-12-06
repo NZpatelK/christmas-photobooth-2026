@@ -95,18 +95,23 @@ even before the files are physically removed.
 - **Closing time:** `NEXT_PUBLIC_BOOTH_CLOSES_AT` (default
   `2027-01-01T00:00:00+13:00`, i.e. midnight New Zealand time — the first
   place to reach New Year). Change it for another time zone.
-- **Physical deletion:** `GET /api/cron/purge` removes expired photo files
-  and rows. It needs `Authorization: Bearer $CRON_SECRET`. `vercel.json`
-  runs it hourly on Vercel (hourly crons need a Pro plan; on Hobby it can
-  only run daily — use the Supabase `pg_cron` snippet at the end of
-  `supabase/schema.sql` for hourly). Expired data is already unreachable
-  through the app the moment it expires.
+- **Physical deletion (works on the Vercel Hobby plan):**
+  - Every hour, inside Supabase, `supabase/migrations/004_hourly_expiry_cleanup.sql`
+    deletes expired photoshoots. **Run that file once in the SQL Editor.**
+  - Once a day (12:00 UTC), `vercel.json` calls `GET /api/cron/purge`, which
+    removes expired photoshoots and any photo files whose photoshoot is
+    already gone. It needs `Authorization: Bearer $CRON_SECRET` — set
+    `CRON_SECRET` in your Vercel project (Vercel sends it automatically).
+  - Visits to the site also clean up expired photoshoots as they go.
+
+  Expired data is unreachable through the app the moment it expires.
 - **Closing wipe (automatic):** at the closing moment everything is wiped —
   every photo file and every row, whatever its expiry — three ways, so it
   happens even if one of them fails:
   1. `vercel.json` calls `/api/cron/purge` at 11:01 UTC on 31 Dec (= 00:01
      NZ time on 1 Jan). Once the booth is closed that route runs the full
-     wipe (`wipeEverything()` in `session-service.ts`).
+     wipe (`wipeEverything()` in `session-service.ts`). On Hobby, Vercel may
+     run it any time within that hour.
   2. Any visit to the API after closing also starts the wipe.
   3. Inside Supabase, `supabase/migrations/003_closing_wipe.sql` schedules a
      `pg_cron` job at the same minute that deletes all rows (and photo files

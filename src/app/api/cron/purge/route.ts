@@ -1,12 +1,12 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { isClosed } from "@/lib/season";
-import { purgeExpired, wipeEverything } from "@/services/session-service";
+import { purgeExpired, removeOrphanFiles, wipeEverything } from "@/services/session-service";
 
 /**
- * Deletes expired photoshoots (photos + rows). Call it hourly from a
- * scheduler — vercel.json does this on Vercel — so "deleted 24 hours after
- * completion" holds even when nobody visits the site. Once the booth has
+ * Deletes expired photoshoots (photos + rows) and any photo files left behind
+ * by the hourly row clean-up inside Supabase (migration 004). vercel.json runs
+ * it once a day, which the Vercel Hobby plan allows. Once the booth has
  * closed (midnight, 31 December) it wipes everything instead — every photo
  * file and every row. vercel.json also schedules it for that exact minute.
  *
@@ -33,5 +33,6 @@ export async function GET(req: Request) {
     deleted += n;
     if (n < 50) break;
   }
-  return NextResponse.json({ deleted }, { headers: { "Cache-Control": "no-store" } });
+  const orphanFiles = await removeOrphanFiles();
+  return NextResponse.json({ deleted, orphanFiles }, { headers: { "Cache-Control": "no-store" } });
 }

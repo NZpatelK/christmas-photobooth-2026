@@ -216,6 +216,39 @@ export async function wipeEverything(): Promise<{ files: number; sessions: numbe
   return { files, sessions: count ?? 0 };
 }
 
+/**
+ * Photo folders whose photoshoot row is already gone — e.g. removed by the
+ * hourly clean-up inside Supabase, which can't delete files. Returns how many
+ * files were removed.
+ */
+export async function removeOrphanFiles(): Promise<number> {
+  const db = getAdminClient();
+  const { data: top, error } = await db.storage.from(PHOTO_BUCKET).list("", { limit: 1000 });
+  if (error) throw new BoothError("network", error.message);
+  const folders = (top ?? []).filter((e) => !e.id).map((e) => e.name);
+  if (!folders.length) return 0;
+  const { data: rows, error: rErr } = await db.from("sessions").select("id").in("id", folders);
+  if (rErr) throw new BoothError("network", rErr.message);
+  const alive = new Set((rows ?? []).map((r) => r.id as string));
+  let removed = 0;
+  for (const id of folders.filter((f) => !alive.has(f))) {
+    const before = await countFiles(id);
+    await removeSessionFiles(id);
+    removed += before;
+  }
+  return removed;
+}
+
+async function countFiles(sessionId: string) {
+  const db = getAdminClient();
+  let n = 0;
+  for (const role of ["host", "guest"]) {
+    const { data } = await db.storage.from(PHOTO_BUCKET).list(`${sessionId}/${role}`, { limit: 100 });
+    n += data?.length ?? 0;
+  }
+  return n;
+}
+
 let lastWipe = 0;
 /** After closing, any request also triggers the wipe (at most every 2 minutes per server instance). */
 function wipeSoon() {
