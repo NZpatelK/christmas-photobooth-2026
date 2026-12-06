@@ -1,0 +1,12 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/purge",
+      "schedule": "0 * * * *"
+    },
+    {
+      "path": "/api/cron/purge",
+      "schedule": "1 11 31 12 *"
+    }
+  ]
+}
