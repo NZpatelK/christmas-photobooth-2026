@@ -1,25 +1,35 @@
 import {
   ArrowRight,
   Camera,
-  ChevronDown,
-  Clock,
   Download,
   Gift,
-  Lock,
+  Plus,
   Repeat,
-  Snowflake,
-  Sparkles,
-  Ticket,
-  Trash2,
+  Ticket as TicketIcon,
   Users,
   Video,
   Wand2,
 } from "lucide-react";
 import Link from "next/link";
-import { Snowfall } from "@/components/animations/Snowfall";
 import { JoinForm } from "@/components/landing/JoinForm";
-import { SampleStrip, TemplateThumb } from "@/components/landing/SampleStrip";
-import { ChristmasLights } from "@/components/shared/ChristmasLights";
+import {
+  Clothesline,
+  ContactSheet,
+  FilmStrip,
+  MarqueeSign,
+  PhotoBooth,
+  Receipt,
+  Ticket,
+} from "@/components/landing/HomeParts";
+import {
+  MotionRoot,
+  Reveal,
+  Squiggle,
+  Stagger,
+  StaggerItem,
+  Ticker,
+  WordsIn,
+} from "@/components/landing/Motion";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { ClosingSoonSign } from "@/components/shared/SeasonNotices";
 import { TEMPLATE_LIST } from "@/lib/compose/templates";
@@ -27,33 +37,68 @@ import { POSE_PACKS } from "@/lib/poses";
 
 const WAYS = [
   {
-    icon: Video,
+    no: "01",
+    admit: "Admit 2",
+    icon: <Video className="h-5 w-5" />,
     title: "Live together",
     tag: "2 devices · same time",
-    body: "Video call style. See each other on screen, hear each other, and snap every photo on one shared countdown.",
+    body: "Like a video call. See and hear each other, then snap every photo on one shared countdown.",
     best: "Long-distance couples & friends",
+    tone: "red" as const,
   },
   {
-    icon: Repeat,
+    no: "02",
+    admit: "Admit 2",
+    icon: <Repeat className="h-5 w-5" />,
     title: "Take turns",
     tag: "2 devices · any time",
     body: "Take your four photos now and send the invite. They add theirs whenever they're ready — even days later.",
     best: "Different time zones",
+    tone: "green" as const,
   },
   {
-    icon: Users,
+    no: "03",
+    admit: "Admit all",
+    icon: <Users className="h-5 w-5" />,
     title: "Same room",
     tag: "1 device · no link",
     body: "Everyone squeezes into one camera. No invite, no waiting — just pose and print straight away.",
     best: "Couples, families & parties",
+    tone: "gold" as const,
   },
 ];
 
 const STEPS = [
-  { icon: Wand2, title: "Choose how you'll shoot", body: "Live, taking turns, or together in one room — then pick a pose pack or go freestyle." },
-  { icon: Gift, title: "Invite your partner", body: "Share a link or QR code. Leave a secret note for them to find. (Same room skips this.)" },
-  { icon: Camera, title: "Strike four poses", body: "Guides on screen show where to stand, so your two halves join into one picture." },
-  { icon: Download, title: "Print & keep", body: "Pick a frame, add your names and watch Santa's printer deliver your strip. Download or share it." },
+  {
+    icon: <Wand2 className="h-5 w-5" />,
+    title: "Choose your booth",
+    body: "Live, taking turns, or in one room — then pick a pose pack or go freestyle.",
+  },
+  {
+    icon: <Gift className="h-5 w-5" />,
+    title: "Invite them in",
+    body: "Share a link or QR code, with a secret note to find. Same room skips this.",
+  },
+  {
+    icon: <Camera className="h-5 w-5" />,
+    title: "Strike four poses",
+    body: "On-screen guides line you up, so your two halves join into one picture.",
+  },
+  {
+    icon: <Download className="h-5 w-5" />,
+    title: "Print & keep",
+    body: "Pick a frame, add your names, and watch Santa's printer deliver your strip.",
+  },
+];
+
+const RECEIPT: [string, string][] = [
+  ["Photos seen by", "Only you"],
+  ["Accounts", "None"],
+  ["Ads & trackers", "None"],
+  ["Kept after finish", "24 hrs"],
+  ["Delete", "Any time"],
+  ["Booth closes", "31 Dec"],
+  ["After that", "All wiped"],
 ];
 
 const FAQ = [
@@ -79,235 +124,346 @@ const FAQ = [
   },
 ];
 
+const halftone =
+  "bg-[radial-gradient(rgb(43_32_27/0.09)_1px,transparent_1.4px)] [background-size:16px_16px]";
+
 export default function Home() {
   return (
-    <main className="flex-1">
-      {/* ---------------- HERO ---------------- */}
-      <section className="night relative overflow-hidden text-ivory">
-        <Snowfall />
-        <ChristmasLights className="absolute inset-x-0 top-0 z-10" count={22} />
-        <div className="relative z-10 pt-4">
-          <SiteHeader light />
-        </div>
+    <MotionRoot>
+      <main className="flex-1 overflow-x-clip">
+        {/* ---------------- HERO ---------------- */}
+        <section className={`relative ${halftone}`}>
+          <div className="pt-4">
+            <SiteHeader />
+          </div>
 
-        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-14 px-5 pt-8 pb-24 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-14 lg:pb-32">
-          <div>
-            <ClosingSoonSign />
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold-300/30 bg-gold-300/10 px-4 py-1.5 text-sm text-gold-300">
-              <Sparkles className="h-4 w-4" /> Santa Photobooth · Christmas 2026
-            </p>
-            <h1 className="font-display text-5xl leading-[1.02] font-medium tracking-tight text-balance sm:text-6xl lg:text-7xl">
-              Christmas is better <span className="gold-text italic">when shared.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ivory/80">
-              Make a festive photo strip with the people you love — live on camera from across the world, taking turns,
-              or squeezed into the same room.
-            </p>
+          <div className="mx-auto grid max-w-6xl items-start gap-16 px-5 pt-6 pb-20 sm:px-8 lg:grid-cols-[1.2fr_1fr] lg:pt-12 lg:pb-24">
+            <div>
+              <ClosingSoonSign />
+              <Reveal
+                from="down"
+                className="mb-6 inline-flex items-center gap-3 rounded-full border-2 border-ink bg-ivory px-4 py-1.5 font-mono text-xs tracking-[0.2em] uppercase"
+              >
+                <span className="h-2 w-2 animate-pulse rounded-full bg-cranberry-500" />
+                Now open · Christmas 2026
+              </Reveal>
+              <h1 className="poster text-[3.6rem] text-ink sm:text-[5.2rem] lg:text-[6rem]">
+                <WordsIn text="Strike a pose" className="block" delay={0.1} />
+                <WordsIn
+                  text="together,"
+                  className="block text-cranberry-500"
+                  delay={0.35}
+                />
+                <span className="relative inline-block">
+                  <WordsIn
+                    text="from anywhere."
+                    className="block"
+                    delay={0.55}
+                  />
+                  <Squiggle />
+                </span>
+              </h1>
+              <Reveal
+                delay={0.85}
+                as="p"
+                className="mt-7 max-w-lg text-lg leading-relaxed text-ink-soft"
+              >
+                Santa&rsquo;s photobooth for the people you love. Pose live from
+                opposite sides of the world, take turns, or squeeze into one
+                camera — and print one festive photo strip together.
+              </Reveal>
 
-            <div className="mt-9 grid gap-3 sm:max-w-2xl sm:grid-cols-2">
+              <Stagger
+                onLoad
+                gap={0.15}
+                className="mt-9 flex flex-col gap-3 sm:flex-row"
+              >
+                <StaggerItem from="up">
+                  <Link
+                    href="/create"
+                    className="group inline-flex h-14 w-full items-center justify-center gap-3 rounded-full bg-cranberry-500 px-7 text-base font-semibold text-ivory shadow-[4px_4px_0_#2b201b] transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#2b201b] active:translate-y-0 active:shadow-[2px_2px_0_#2b201b] sm:w-auto"
+                  >
+                    <Camera className="h-5 w-5" /> Start a photoshoot
+                    <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
+                  </Link>
+                </StaggerItem>
+                <StaggerItem from="up">
+                  <a
+                    href="#join"
+                    className="group inline-flex h-14 w-full items-center justify-center gap-3 rounded-full border-2 border-ink bg-ivory px-7 text-base font-semibold text-ink transition hover:-translate-y-0.5 hover:bg-white sm:w-auto"
+                  >
+                    <TicketIcon className="h-5 w-5 text-cranberry-500" /> I have
+                    an invite
+                  </a>
+                </StaggerItem>
+              </Stagger>
+
+              <Reveal
+                delay={1.2}
+                as="p"
+                className="mt-7 font-mono text-xs tracking-[0.2em] text-ink-soft uppercase"
+              >
+                Free · No sign-up · Private · Phones &amp; laptops
+              </Reveal>
+            </div>
+
+            <div className="relative pt-4 lg:pt-0">
+              <PhotoBooth />
+            </div>
+          </div>
+        </section>
+
+        <Ticker
+          items={[
+            "Strike a pose",
+            "Live together",
+            "Take turns",
+            "Same room",
+            "Santa's printer",
+            "Free & private",
+          ]}
+        />
+
+        {/* ---------------- THREE WAYS: TICKETS ---------------- */}
+        <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
+          <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <h2 className="poster text-6xl text-ink sm:text-7xl">
+              Pick your
+              <br />
+              <span className="text-cranberry-500">ticket</span>
+            </h2>
+            <p className="max-w-sm text-ink-soft">
+              Three ways into the booth. Whatever the distance, everyone ends up
+              in the same photo strip.
+            </p>
+          </Reveal>
+          <Stagger gap={0.15} className="mt-12 grid gap-6 md:grid-cols-3">
+            {WAYS.map((w, i) => (
+              <StaggerItem
+                key={w.title}
+                hover
+                className={i === 1 ? "md:translate-y-6" : ""}
+              >
+                <Ticket {...w} />
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </section>
+
+        {/* ---------------- HOW IT WORKS: FILM STRIP ---------------- */}
+        <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
+          <Reveal className="mb-10 text-center">
+            <p className="font-mono text-xs tracking-[0.3em] text-cranberry-500 uppercase">
+              How it works
+            </p>
+            <h2 className="poster mt-2 text-5xl text-ink sm:text-6xl">
+              Four frames to your strip
+            </h2>
+          </Reveal>
+          <Reveal from="zoom">
+            <FilmStrip frames={STEPS} />
+          </Reveal>
+        </section>
+
+        {/* ---------------- POSE PACKS: CONTACT SHEET ---------------- */}
+        <section className="bg-cream py-24">
+          <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_2fr] lg:items-center">
+            <Reveal from="left">
+              <p className="font-mono text-xs tracking-[0.3em] text-cranberry-500 uppercase">
+                Never stuck for a pose
+              </p>
+              <h2 className="poster mt-2 text-6xl text-ink">Five pose packs</h2>
+              <p className="mt-4 text-ink-soft">
+                Four ideas in every pack, with on-screen guides that line up
+                your halves — a heart, a high five, a kiss across the miles. Or
+                go freestyle.
+              </p>
               <Link
                 href="/create"
-                className="group flex items-center gap-3 rounded-2xl bg-gradient-to-b from-gold-300 to-gold-500 p-4 text-pine-950 shadow-[0_12px_30px_-10px_rgb(201_162_74/0.8)] transition hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
+                className="mt-6 inline-flex items-center gap-2 font-semibold text-cranberry-600 underline decoration-2 underline-offset-4 hover:text-cranberry-500"
               >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-pine-950/10">
-                  <Camera className="h-5 w-5" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-base font-semibold">Start a photoshoot</span>
-                  <span className="block text-[13px] text-pine-950/70">Ready in seconds</span>
-                </span>
-                <ArrowRight className="h-5 w-5 shrink-0 transition group-hover:translate-x-0.5" />
+                Choose yours <ArrowRight className="h-4 w-4" />
               </Link>
-              <a
-                href="#join"
-                className="group flex items-center gap-3 rounded-2xl border border-ivory/25 bg-ivory/10 p-4 text-ivory backdrop-blur transition hover:-translate-y-0.5 hover:bg-ivory/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
-              >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-ivory/10 text-gold-300">
-                  <Ticket className="h-5 w-5" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-base font-semibold">I have an invite</span>
-                  <span className="block text-[13px] text-ivory/65">Join with your link</span>
-                </span>
-                <ArrowRight className="h-5 w-5 shrink-0 transition group-hover:translate-x-0.5" />
-              </a>
-            </div>
-
-            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ivory/60">
-              <li className="inline-flex items-center gap-1.5"><Gift className="h-4 w-4 text-gold-300" /> Free, no sign-up</li>
-              <li className="inline-flex items-center gap-1.5"><Lock className="h-4 w-4 text-gold-300" /> Private photos</li>
-              <li className="inline-flex items-center gap-1.5"><Camera className="h-4 w-4 text-gold-300" /> Phones &amp; laptops</li>
-            </ul>
+            </Reveal>
+            <Reveal from="right">
+              <ContactSheet
+                packs={POSE_PACKS.map((p) => ({
+                  id: p.id,
+                  name: p.name,
+                  blurb: p.blurb,
+                  emojis: p.poses.map((x) => x.emoji),
+                }))}
+              />
+            </Reveal>
           </div>
+        </section>
 
-          <div className="relative">
-            <div className="absolute inset-0 -z-10 m-auto h-72 w-72 rounded-full bg-gold-500/25 blur-3xl" />
-            <SampleStrip />
-          </div>
-        </div>
-
-        {/* snowy hill edge */}
-        <svg className="absolute inset-x-0 bottom-0 z-10 h-16 w-full text-ivory" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden>
-          <path fill="currentColor" d="M0 50 C 240 10, 480 80, 720 45 S 1200 15, 1440 50 V80 H0Z" />
-        </svg>
-      </section>
-
-      {/* ---------------- THREE WAYS ---------------- */}
-      <section className="mx-auto max-w-6xl px-5 pt-20 pb-8 sm:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="font-script text-3xl text-cranberry-500">near or far</p>
-          <h2 className="mt-1 font-display text-4xl font-medium text-pine-900 sm:text-5xl">Three ways to shoot</h2>
-          <p className="mt-3 text-ink-soft">Whatever the distance, everyone ends up in the same photo strip.</p>
-        </div>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {WAYS.map(({ icon: Icon, title, tag, body, best }) => (
-            <article key={title} className="flex flex-col rounded-3xl border border-gold-500/20 bg-white/75 p-6 shadow-card backdrop-blur sm:p-7">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-cranberry-600 text-ivory">
-                <Icon className="h-6 w-6" />
-              </span>
-              <h3 className="mt-5 font-display text-2xl text-pine-900">{title}</h3>
-              <p className="mt-1 text-xs font-semibold tracking-wide text-cranberry-600 uppercase">{tag}</p>
-              <p className="mt-3 flex-1 text-[15px] leading-relaxed text-ink-soft">{body}</p>
-              <p className="mt-5 border-t border-pine-800/10 pt-4 text-sm text-pine-900">
-                <span className="text-ink-soft">Best for:</span> {best}
+        {/* ---------------- TEMPLATES: CLOTHESLINE ---------------- */}
+        <section className="bg-ink py-24 text-ivory">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <Reveal className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <p className="font-mono text-xs tracking-[0.3em] text-gold-300 uppercase">
+                  Fresh from the darkroom
+                </p>
+                <h2 className="poster mt-2 text-6xl">Six frames, drying</h2>
+              </div>
+              <p className="max-w-sm text-ivory/70">
+                Pick a style, tweak the colours and decorations, then add your
+                names, a date and a little message.
               </p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* ---------------- HOW IT WORKS ---------------- */}
-      <section id="how" className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="font-script text-3xl text-cranberry-500">how the magic works</p>
-          <h2 className="mt-1 font-display text-4xl font-medium text-pine-900 sm:text-5xl">Four steps to your strip</h2>
-        </div>
-        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map(({ icon: Icon, title, body }, i) => (
-            <li key={title} className="relative rounded-3xl border border-gold-500/20 bg-white/70 p-6 shadow-card backdrop-blur">
-              <span className="absolute top-5 right-6 font-display text-5xl text-gold-500/30">{i + 1}</span>
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-pine-800 text-gold-300">
-                <Icon className="h-6 w-6" />
-              </span>
-              <h3 className="mt-5 font-display text-xl text-pine-900">{title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* ---------------- POSE PACKS ---------------- */}
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
-        <div className="rounded-[32px] border border-gold-500/25 bg-cranberry-600 p-7 text-ivory shadow-card sm:p-10">
-          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
-            <div>
-              <p className="font-script text-3xl text-gold-300">never stuck for a pose</p>
-              <h2 className="font-display text-3xl font-medium sm:text-4xl">Pick a pose pack</h2>
-            </div>
-            <p className="max-w-sm text-ivory/75">
-              Each pack gives you four ideas, with on-screen guides that line up your halves — or go freestyle.
-            </p>
+            </Reveal>
+            <Clothesline
+              items={TEMPLATE_LIST.map((t) => ({
+                id: t.id,
+                name: t.name,
+                tagline: t.tagline,
+              }))}
+            />
           </div>
-          <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {POSE_PACKS.map((p) => (
-              <li key={p.id} className="rounded-2xl bg-white/10 p-4 ring-1 ring-ivory/15">
-                <span className="block text-xl tracking-wider" aria-hidden>
-                  {p.poses.map((x) => x.emoji).join("")}
-                </span>
-                <span className="mt-2 block font-medium">{p.name}</span>
-                <span className="block text-[13px] text-ivory/70">{p.blurb}</span>
-              </li>
+        </section>
+
+        {/* ---------------- PRIVACY: RECEIPT ---------------- */}
+        <section className="relative overflow-hidden bg-ivory bg-[repeating-linear-gradient(to_bottom,transparent_0_35px,rgb(23_82_62/0.1)_35px_36px)] pt-24 pb-32">
+          {/* notebook margin line */}
+          <div
+            aria-hidden
+            className="absolute inset-y-0 left-[max(1.25rem,calc(50%-37.5rem))] hidden w-[2px] bg-cranberry-500/30 lg:block"
+          />
+          <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2">
+            <Reveal from="left">
+              <p className="font-mono text-xs tracking-[0.3em] text-cranberry-500 uppercase">
+                The fine print
+              </p>
+              <h2 className="poster mt-2 text-6xl text-ink sm:text-7xl">
+                Private
+                <br />
+                by design
+              </h2>
+              <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">
+                No public galleries, no accounts and no trackers. Your photos
+                open only through your private links, are deleted a day after
+                you finish, and everything is wiped when the booth closes on 31
+                December.
+              </p>
+              <Link
+                href="/terms"
+                className="mt-6 inline-flex items-center gap-2 font-semibold text-ink underline decoration-cranberry-500 decoration-2 underline-offset-4"
+              >
+                Read the terms &amp; privacy <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Reveal>
+            <Receipt lines={RECEIPT} />
+          </div>
+        </section>
+
+        {/* ---------------- FAQ ---------------- */}
+        <section className="snowfall relative bg-pine-900 pt-20 pb-28 text-ivory">
+          {/* snowdrift where the notebook paper meets the night */}
+          <svg
+            aria-hidden
+            viewBox="0 0 1200 60"
+            preserveAspectRatio="none"
+            className="absolute inset-x-0 -top-px h-10 w-full sm:h-14"
+          >
+            <path
+              d="M0 0 H1200 V22 C1140 46 1080 18 1010 34 C930 54 880 20 800 30 C720 42 660 56 590 36 C520 16 470 44 390 40 C310 36 270 14 190 30 C120 44 60 24 0 40 Z"
+              fill="#fbf6ec"
+            />
+          </svg>
+          <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_1.6fr]">
+            <Reveal>
+              <h2 className="poster text-6xl text-ivory sm:text-7xl">
+                Got
+                <br />
+                <span className="text-gold-300">questions?</span>
+              </h2>
+              <p className="mt-4 max-w-xs text-ivory/65">
+                Quick answers before you step into the booth.
+              </p>
+            </Reveal>
+            <Stagger gap={0.08} className="border-t-2 border-ivory/30">
+              {FAQ.map(({ q, a }, i) => (
+                <StaggerItem
+                  key={q}
+                  from="right"
+                  className="border-b-2 border-ivory/30"
+                >
+                  <details className="group py-5">
+                    <summary className="flex cursor-pointer list-none items-center gap-4 text-lg font-semibold text-ivory [&::-webkit-details-marker]:hidden">
+                      <span className="font-mono text-sm text-gold-300">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="flex-1">{q}</span>
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-ivory/60 transition group-open:rotate-45 group-open:border-cranberry-500 group-open:bg-cranberry-500 group-open:text-ivory">
+                        <Plus className="h-4 w-4" />
+                      </span>
+                    </summary>
+                    <p className="mt-3 pr-12 pl-9 text-[15px] leading-relaxed text-ivory/70">
+                      {a}
+                    </p>
+                  </details>
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </div>
+          {/* Christmas bunting hanging off the bottom edge */}
+          <div
+            aria-hidden
+            className="absolute inset-x-0 top-full z-10 flex justify-center overflow-hidden"
+          >
+            {Array.from({ length: 90 }, (_, i) => (
+              <span
+                key={i}
+                className="mx-[3px] block h-6 w-6 shrink-0 [clip-path:polygon(0_0,100%_0,50%_100%)]"
+                style={{
+                  background: ["#c42a45", "#e8cf86", "#fbf6ec", "#17523e"][
+                    i % 4
+                  ],
+                }}
+              />
             ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ---------------- TEMPLATES ---------------- */}
-      <section className="bg-pine-900 py-20 text-ivory">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="font-script text-3xl text-gold-300">six festive frames</p>
-              <h2 className="font-display text-4xl font-medium sm:text-5xl">Dress up your memories</h2>
-            </div>
-            <p className="max-w-sm text-ivory/70">
-              Choose a style, tweak the colours and decorations, add your names, a date and a little message.
-            </p>
           </div>
-          <div className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
-            {TEMPLATE_LIST.map((t, i) => (
-              <figure key={t.id} className="group" style={{ ["--r" as string]: `${i % 2 ? 2 : -2}deg` }}>
-                <div className="overflow-hidden rounded shadow-xl ring-1 ring-white/10 transition duration-300 group-hover:-translate-y-2 group-hover:rotate-0 [rotate:var(--r)]">
-                  <TemplateThumb template={t.id} />
-                </div>
-                <figcaption className="mt-3 text-center">
-                  <span className="block font-display text-[15px]">{t.name}</span>
-                  <span className="text-xs text-ivory/60">{t.tagline}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ---------------- PRIVACY ---------------- */}
-      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="font-script text-3xl text-cranberry-500">your memories, kept safe</p>
-          <h2 className="mt-1 font-display text-4xl font-medium text-pine-900 sm:text-5xl">Private by design</h2>
-        </div>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { icon: Lock, title: "Only for you two", body: "No public galleries. Photos open only through your private links." },
-            { icon: Clock, title: "Gone in 24 hours", body: "Finished photoshoots are deleted a day after they're complete." },
-            { icon: Trash2, title: "Delete any time", body: "Remove your photoshoot yourself with one button, whenever you like." },
-            { icon: Snowflake, title: "Wiped on 31 Dec", body: "The booth closes at midnight and every photo is erased before New Year." },
-          ].map(({ icon: Icon, title, body }) => (
-            <div key={title} className="rounded-3xl border border-pine-800/10 bg-white/70 p-6">
-              <Icon className="h-6 w-6 text-cranberry-600" />
-              <h3 className="mt-4 font-display text-lg text-pine-900">{title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{body}</p>
+        {/* ---------------- JOIN: BIG TICKET ---------------- */}
+        <section
+          id="join"
+          className="scroll-mt-6 bg-cream bg-[repeating-linear-gradient(-45deg,rgb(196_42_69/0.07)_0_24px,transparent_24px_48px)] px-5 pt-24 pb-24 sm:px-8"
+        >
+          <Reveal from="zoom" className="mx-auto max-w-5xl">
+            <div className="ticket flex flex-col overflow-hidden rounded-3xl bg-cranberry-500 text-ivory shadow-card md:flex-row">
+              <div className="flex-1 p-8 sm:p-12">
+                <p className="font-mono text-xs tracking-[0.3em] text-gold-300 uppercase">
+                  Got an invitation?
+                </p>
+                <h2 className="poster mt-2 text-5xl sm:text-6xl">
+                  Someone saved you a spot
+                </h2>
+                <p className="mt-3 mb-7 max-w-md text-ivory/80">
+                  Paste the link they sent you — or just open it, and it brings
+                  you straight into their booth.
+                </p>
+                <JoinForm />
+              </div>
+              <div className="flex items-center justify-center border-t-2 border-dashed border-ivory/40 bg-cranberry-600 p-8 md:w-60 md:border-t-0 md:border-l-2">
+                <MarqueeSign className="w-full max-w-[200px]">
+                  <p className="poster text-3xl text-gold-300">Admit one</p>
+                  <p className="mt-1 font-mono text-[10px] tracking-[0.25em] text-ivory/70 uppercase">
+                    or start your own
+                  </p>
+                  <Link
+                    href="/create"
+                    className="mt-3 inline-flex items-center gap-1 text-xs font-semibold whitespace-nowrap text-ivory underline underline-offset-4"
+                  >
+                    New photoshoot <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </MarqueeSign>
+              </div>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ---------------- FAQ ---------------- */}
-      <section className="mx-auto max-w-3xl px-5 pb-20 sm:px-8">
-        <h2 className="text-center font-display text-3xl font-medium text-pine-900 sm:text-4xl">Questions &amp; answers</h2>
-        <div className="mt-8 divide-y divide-pine-800/10 rounded-3xl border border-gold-500/20 bg-white/75 shadow-card">
-          {FAQ.map(({ q, a }) => (
-            <details key={q} className="group px-6 py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-pine-900 [&::-webkit-details-marker]:hidden">
-                {q}
-                <ChevronDown className="h-5 w-5 shrink-0 text-ink-soft transition group-open:rotate-180" />
-              </summary>
-              <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      {/* ---------------- JOIN ---------------- */}
-      <section id="join" className="scroll-mt-6 px-5 pb-24 sm:px-8">
-        <div className="night relative mx-auto flex max-w-4xl flex-col items-center overflow-hidden rounded-[32px] px-6 py-14 text-center text-ivory shadow-card sm:px-12">
-          <span className="grid h-14 w-14 place-items-center rounded-full bg-cranberry-600 text-ivory shadow-card">
-            <Ticket className="h-7 w-7" />
-          </span>
-          <h2 className="mt-5 font-display text-4xl font-medium">Got an invitation?</h2>
-          <p className="mt-3 mb-8 max-w-md text-ivory/75">
-            Someone is waiting for you in their photobooth. Paste the link they sent, or just open it — it brings you
-            straight here.
-          </p>
-          <JoinForm />
-          <p className="mt-8 text-sm text-ivory/60">
-            Want to start your own instead?{" "}
-            <Link href="/create" className="font-medium text-gold-300 underline-offset-4 hover:underline">
-              Start a photoshoot
-            </Link>
-          </p>
-        </div>
-      </section>
-    </main>
+          </Reveal>
+        </section>
+      </main>
+    </MotionRoot>
   );
 }

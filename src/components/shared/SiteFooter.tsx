@@ -3,7 +3,7 @@ import Link from "next/link";
 /** Site-wide footer with the brand and copyright notice. */
 export function SiteFooter() {
   return (
-    <footer className="border-t border-gold-500/20 bg-pine-950 text-ivory/70">
+    <footer className="border-t border-gold-500/20 bg-ink text-ivory/70">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-7 text-sm sm:px-8 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="font-display text-base text-ivory">Santa Photobooth</p>

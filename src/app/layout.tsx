@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, DM_Sans, Fraunces, Parisienne } from "next/font/google";
+import { Bricolage_Grotesque, Caveat, DM_Mono, DM_Sans, Fraunces, Parisienne } from "next/font/google";
 import { SoundProvider } from "@/components/shared/SoundProvider";
 import { ClosedGate, ClosingBanner } from "@/components/shared/SeasonNotices";
 import { SiteFooter } from "@/components/shared/SiteFooter";
@@ -9,6 +9,8 @@ const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], axe
 const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"] });
 const parisienne = Parisienne({ variable: "--font-parisienne", subsets: ["latin"], weight: "400" });
 const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"] });
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["wdth", "opsz"] });
+const dmMono = DM_Mono({ variable: "--font-dm-mono", subsets: ["latin"], weight: ["400", "500"] });
 
 export const metadata: Metadata = {
   title: { default: "Santa Photobooth — Christmas photo strips together", template: "%s · Santa Photobooth" },
@@ -29,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${dmSans.variable} ${parisienne.variable} ${caveat.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${dmSans.variable} ${parisienne.variable} ${caveat.variable} ${bricolage.variable} ${dmMono.variable} h-full antialiased`}
     >
       <body className="paper min-h-full flex flex-col">
         <ClosingBanner />
