@@ -58,7 +58,8 @@ export function ClosingBanner() {
         className="relative z-40 bg-cranberry-600 px-4 py-2 text-center text-[13px] leading-snug text-ivory sm:text-sm"
       >
         <BellRing className="mr-1.5 inline h-4 w-4 -translate-y-px animate-pulse text-gold-300" />
-        <strong className="font-semibold">We&rsquo;re closing tonight!</strong> The booth closes in{" "}
+        <strong className="font-semibold">Sorry for the short notice: we&rsquo;re closing early, tonight!</strong>{" "}
+        🙏 The booth closes in{" "}
         <strong className="font-mono font-semibold text-gold-300 tabular-nums">{formatLeft(left)}</strong> and every
         photo will be wiped — <strong className="font-semibold">download your photo strips now.</strong>
       </div>
@@ -178,13 +179,31 @@ export function HangingSign({ title, sub, closed = false }: { title: string; sub
   );
 }
 
-/** Home page: "Closing soon" sign with the countdown, in the final 24 hours only. */
+/** A short handwritten note from Karan: sorry for closing the booth early. */
+export function ApologyNote({ className = "" }: { className?: string }) {
+  return (
+    <figure
+      className={`relative rotate-2 rounded-md bg-[#fffaf0] px-6 pt-6 pb-4 text-left text-[15px] leading-relaxed text-ink shadow-[0_18px_40px_-18px_rgba(0,0,0,0.55)] ${className}`}
+      style={{ backgroundImage: "repeating-linear-gradient(transparent 0 27px, rgba(165,29,56,0.12) 27px 28px)" }}
+    >
+      <span aria-hidden className="absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 -rotate-3 bg-gold-300/80" />
+      <blockquote>
+        I&rsquo;m so sorry for closing the booth early, and for the short notice. 🙏 Don&rsquo;t worry: all your
+        photos and data will be wiped by tomorrow. Thank you for all your love and support! ❤️
+      </blockquote>
+      <figcaption className="mt-1 text-right font-script text-2xl text-cranberry-600">— Karan</figcaption>
+    </figure>
+  );
+}
+
+/** Home page: "Closing soon" sign with the countdown and an apology note, in the final 24 hours only. */
 export function ClosingSoonSign() {
   const left = useTimeLeft();
   if (!isFinalStretch(left)) return null;
   return (
-    <div className="mb-8">
+    <div className="mb-10 flex flex-col items-center gap-7">
       <HangingSign title="Closing soon" sub={`last photos — ${formatLeft(left)} left`} />
+      <ApologyNote className="max-w-md" />
     </div>
   );
 }
@@ -206,6 +225,10 @@ export function ClosedGate({ children }: { children: React.ReactNode }) {
         <p className="mt-4 text-ivory/75">
           Santa packed up the booth at midnight on 17 December. As promised, every photo and all data has been wiped
           for good.
+        </p>
+        <p className="mt-4 text-ivory/75">
+          I&rsquo;m sorry for closing earlier than planned, and thank you so much to everyone who stopped by for a
+          photo. ❤️ <span className="font-script text-2xl text-gold-300">— Karan</span>
         </p>
         <p className="mt-6 font-script text-3xl text-gold-300">Thank you &amp; Merry Christmas!</p>
         <Snowflake className="mx-auto mt-6 h-8 w-8 text-gold-300/60" />
