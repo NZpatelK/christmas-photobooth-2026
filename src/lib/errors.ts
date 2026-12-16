@@ -41,7 +41,7 @@ export const FRIENDLY_ERRORS: Record<BoothErrorCode, { title: string; body: stri
   },
   closed: {
     title: "The Christmas photobooth has closed",
-    body: "Santa packed up the booth at midnight on 31 December and every photo was wiped. Thank you for sharing Christmas with us — see you next year!",
+    body: "Santa packed up the booth at midnight on 17 December and every photo was wiped. Thank you for sharing Christmas with us — see you next year!",
   },
   forbidden: {
     title: "That request came from the wrong chimney",

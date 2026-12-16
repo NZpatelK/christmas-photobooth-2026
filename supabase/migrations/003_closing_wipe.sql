@@ -1,7 +1,7 @@
 -- Santa Photobooth — automatic wipe when the booth closes.
 --
--- Runs inside Supabase at midnight New Zealand time on 31 December
--- (11:00 UTC on 31 Dec; pg_cron schedules are in UTC). It is a backstop
+-- Runs inside Supabase at midnight New Zealand time on 17 December
+-- (11:00 UTC on 17 Dec; pg_cron schedules are in UTC). It is a backstop
 -- for the app's own closing wipe (/api/cron/purge), so the data is deleted
 -- even if the website is down at midnight.
 --
@@ -34,7 +34,7 @@ $$;
 revoke all on function public.booth_closing_wipe() from public, anon, authenticated;
 
 select cron.unschedule(jobid) from cron.job where jobname = 'booth-closing-wipe';
-select cron.schedule('booth-closing-wipe', '0 11 31 12 *', $$ select public.booth_closing_wipe(); $$);
+select cron.schedule('booth-closing-wipe', '0 11 17 12 *', $$ select public.booth_closing_wipe(); $$);
 
 -- Check it is scheduled:
 --   select jobname, schedule, active from cron.job where jobname = 'booth-closing-wipe';

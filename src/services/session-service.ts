@@ -123,7 +123,7 @@ export async function createSession(input: CreateSessionInput): Promise<Identity
   const posePack: PosePackId = POSE_PACK_IDS.includes(input.posePack as PosePackId)
     ? (input.posePack as PosePackId)
     : "sweethearts";
-  // unfinished photoshoots last 7 days, and nothing outlives the 31 Dec closing
+  // unfinished photoshoots last 7 days, and nothing outlives the 17 Dec closing
   const expiresAt = new Date(capAtClosing(Date.now() + UNFINISHED_LIFETIME_MS)).toISOString();
 
   // housekeeping: actually delete photoshoots older than 30 days
@@ -183,7 +183,7 @@ export async function purgeExpired(limit = 10): Promise<number> {
 }
 
 /**
- * The closing wipe at midnight on 31 December: every photo file in the bucket
+ * The closing wipe at midnight on 17 December: every photo file in the bucket
  * and every row, whatever its expiry. Safe to run more than once.
  */
 export async function wipeEverything(): Promise<{ files: number; sessions: number }> {

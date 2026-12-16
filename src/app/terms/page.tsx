@@ -26,7 +26,7 @@ const SECTIONS: { title: string; body: string[] }[] = [
       "A finished photoshoot is deleted 24 hours after it is complete. Download your strip before then.",
       "An unfinished photoshoot is deleted after 7 days.",
       "You can delete a photoshoot yourself at any time from the booth.",
-      "Santa Photobooth closes at midnight on 31 December. Every photo and all data are wiped before the New Year.",
+      "Santa Photobooth closes at midnight on 17 December. Every photo and all data are wiped straight after.",
     ],
   },
   {

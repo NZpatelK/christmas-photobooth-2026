@@ -75,13 +75,13 @@ If the camera isn't available, every pose offers **Upload instead**.
 
 ---
 
-## Data lifetime and the 31 December closing
+## Data lifetime and the 17 December closing
 
 | What | When it's deleted (photos **and** data) |
 |---|---|
 | A finished photoshoot | **24 hours after it's complete** |
 | An unfinished photoshoot | 7 days after it was started |
-| Everything | **Midnight on 31 December** — the booth closes for good |
+| Everything | **Midnight on 17 December** — the booth closes for good |
 
 People are reminded on every page (a banner with the closing time in their own
 time zone), on the create form, and next to the Print and Download buttons
@@ -93,8 +93,8 @@ page, and the API refuses every request (410 Gone), so nothing can be viewed
 even before the files are physically removed.
 
 - **Closing time:** `NEXT_PUBLIC_BOOTH_CLOSES_AT` (default
-  `2027-01-01T00:00:00+13:00`, i.e. midnight New Zealand time — the first
-  place to reach New Year). Change it for another time zone.
+  `2026-12-18T00:00:00+13:00`, i.e. midnight New Zealand time at the end of
+  17 December; brought forward from 31 December). Change it for another time zone.
 - **Physical deletion (works on the Vercel Hobby plan):**
   - Every hour, inside Supabase, `supabase/migrations/004_hourly_expiry_cleanup.sql`
     deletes expired photoshoots. **Run that file once in the SQL Editor.**
@@ -108,8 +108,8 @@ even before the files are physically removed.
 - **Closing wipe (automatic):** at the closing moment everything is wiped —
   every photo file and every row, whatever its expiry — three ways, so it
   happens even if one of them fails:
-  1. `vercel.json` calls `/api/cron/purge` at 11:01 UTC on 31 Dec (= 00:01
-     NZ time on 1 Jan). Once the booth is closed that route runs the full
+  1. `vercel.json` calls `/api/cron/purge` at 11:01 UTC on 17 Dec (= 00:01
+     NZ time on 18 Dec). Once the booth is closed that route runs the full
      wipe (`wipeEverything()` in `session-service.ts`). On Hobby, Vercel may
      run it any time within that hour.
   2. Any visit to the API after closing also starts the wipe.

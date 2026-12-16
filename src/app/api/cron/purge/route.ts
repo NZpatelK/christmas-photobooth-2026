@@ -7,7 +7,7 @@ import { purgeExpired, removeOrphanFiles, wipeEverything } from "@/services/sess
  * Deletes expired photoshoots (photos + rows) and any photo files left behind
  * by the hourly row clean-up inside Supabase (migration 004). vercel.json runs
  * it once a day, which the Vercel Hobby plan allows. Once the booth has
- * closed (midnight, 31 December) it wipes everything instead — every photo
+ * closed (midnight, 17 December) it wipes everything instead — every photo
  * file and every row. vercel.json also schedules it for that exact minute.
  *
  * Requires `Authorization: Bearer <CRON_SECRET>`; disabled if unset.

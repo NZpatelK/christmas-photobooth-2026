@@ -46,7 +46,7 @@ export function formatLeft(ms: number) {
   return `${m}:${String(sec).padStart(2, "0")}`;
 }
 
-/** Slim reminder at the top of every page: the booth closes and wipes everything on 31 December. */
+/** Slim reminder at the top of every page: the booth closes and wipes everything on 17 December. */
 export function ClosingBanner() {
   const mounted = useMounted();
   const left = useTimeLeft();
@@ -67,9 +67,9 @@ export function ClosingBanner() {
   return (
     <div className="relative z-40 bg-pine-950 px-4 py-1.5 text-center text-[12px] leading-snug text-ivory/85 sm:text-[13px]">
       <Snowflake className="mr-1.5 inline h-3.5 w-3.5 -translate-y-px text-gold-300" />
-      Santa&rsquo;s photobooth closes at midnight on 31 December
+      Santa&rsquo;s photobooth closes at midnight on 17 December
       {mounted && <span className="text-ivory/60"> ({formatClosing()} your time)</span>} —{" "}
-      <strong className="font-semibold text-gold-300">every photo and all data will be wiped</strong> before the New Year.
+      <strong className="font-semibold text-gold-300">every photo and all data will be wiped</strong> straight after.
     </div>
   );
 }
@@ -103,7 +103,7 @@ export function DeletionNotice({
       <p>
         <strong>Download your strip soon.</strong>{" "}
         {closingFirst
-          ? "For your privacy, all your photos are deleted when the booth closes at midnight on 31 December"
+          ? "For your privacy, all your photos are deleted when the booth closes at midnight on 17 December"
           : completedAt
             ? "For your privacy, all your photos are deleted 24 hours after the photoshoot is complete"
             : "For your privacy, unfinished photoshoots are deleted 7 days after they start"}
@@ -135,7 +135,7 @@ export function PrivacyPromise({ className = "" }: { className?: string }) {
       <li className="flex gap-2">
         <Snowflake className="mt-0.5 h-3.5 w-3.5 shrink-0 text-pine-700" />
         <span>
-          The booth closes at <strong>midnight on 31 December</strong>
+          The booth closes at <strong>midnight on 17 December</strong>
           {mounted && ` (${formatClosing()} your time)`} and everything is wiped.
         </span>
       </li>
@@ -204,10 +204,10 @@ export function ClosedGate({ children }: { children: React.ReactNode }) {
         <HangingSign title="Closed" sub="see you next Christmas" closed />
         <h1 className="mt-10 font-display text-4xl">Santa Photobooth has closed for the season</h1>
         <p className="mt-4 text-ivory/75">
-          Santa packed up the booth at midnight on 31 December. As promised, every photo and all data has been wiped
+          Santa packed up the booth at midnight on 17 December. As promised, every photo and all data has been wiped
           for good.
         </p>
-        <p className="mt-6 font-script text-3xl text-gold-300">Thank you &amp; Happy New Year!</p>
+        <p className="mt-6 font-script text-3xl text-gold-300">Thank you &amp; Merry Christmas!</p>
         <Snowflake className="mx-auto mt-6 h-8 w-8 text-gold-300/60" />
       </div>
     </main>

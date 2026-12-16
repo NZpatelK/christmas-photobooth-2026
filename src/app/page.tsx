@@ -97,7 +97,7 @@ const RECEIPT: [string, string][] = [
   ["Ads & trackers", "None"],
   ["Kept after finish", "24 hrs"],
   ["Delete", "Any time"],
-  ["Booth closes", "31 Dec"],
+  ["Booth closes", "17 Dec"],
   ["After that", "All wiped"],
 ];
 
@@ -120,7 +120,7 @@ const FAQ = [
   },
   {
     q: "What happens after Christmas?",
-    a: "Santa Photobooth closes at midnight on 31 December and every photo and all data are wiped before the New Year.",
+    a: "Santa Photobooth closes at midnight on 17 December and every photo and all data are wiped straight after.",
   },
 ];
 
@@ -343,7 +343,7 @@ export default function Home() {
               <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">
                 No public galleries, no accounts and no trackers. Your photos
                 open only through your private links, are deleted a day after
-                you finish, and everything is wiped when the booth closes on 31
+                you finish, and everything is wiped when the booth closes on 17
                 December.
               </p>
               <Link
