@@ -1,32 +1,136 @@
-# Santa Photobooth 🎄 — by Karan Patel NZ
+<div align="center">
 
-© 2026 Karan Patel NZ. All rights reserved. See [LICENSE](LICENSE).
+<img src="docs/images/launch.jpg" alt="Santa's Photobooth is live" width="380" />
 
-A long-distance Christmas photobooth for two people on two devices. Choose how
-to shoot:
+# 🎅 Santa Photobooth
 
-- **Take turns** — one person takes four photos and sends an invitation; the
-  other opens it whenever they like and adds their four beside them.
-- **Live together** — send a link and pose at the same time: you see each other
-  on camera side by side, share one countdown, and both cameras fire together.
-- **Same room** — a couple, family or group who are together right now pose
-  on one device. No link, no invitation; the strip has one full-width photo
-  of everyone per row.
+### 📸 Christmas photo strips for people who are miles apart 🎄
 
-Pick a **pose pack** for ideas on each of the four photos — *Sweethearts*,
-*Best friends*, *Family* or *Festive fun* (each with four poses and, for
-two-device shoots, a dashed guide across the middle line) — or *Free pose*
-for no guides at all.
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232a?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?logo=tailwindcss&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white)
+![WebRTC](https://img.shields.io/badge/WebRTC-333333?logo=webrtc&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
 
-Either way the two halves become one festive photo strip, printed by Santa's
-Magical Photo Printer.
+🔗 **[christmas-photobooth-2026.vercel.app](https://christmas-photobooth-2026.vercel.app/)**
+<br />
+<sub>🌙 A seasonal pop-up: it ran from 14 to 17 December 2026 and has now closed, with every photo wiped as promised.</sub>
 
-**Stack:** Next.js 16 (App Router, `src/app`, Cache Components) · TypeScript ·
-Tailwind CSS 4 · Framer Motion · Lucide · Supabase (Postgres, Storage, Realtime).
+</div>
 
 ---
 
-## Quick start
+## 👋 About the project
+
+Christmas is when distance hurts most: partners in different countries, family
+on the other side of the world, friends who moved away. **Santa Photobooth**
+lets two people take a festive photo strip *together*, wherever they are, right
+in the browser. There's nothing to install and no account to make.
+
+I designed, built, launched and ran it on my own as a side project, from the
+first idea to the promo videos and the launch posts. 🛠️
+
+### ✨ What it does
+
+- 📹 **Live together:** see each other on camera side by side, then pose on one
+  shared 3-2-1 countdown. Both cameras fire at the same moment.
+- 💌 **Take turns:** take your four photos now, send a link, and the other person
+  adds theirs later, with your matching photo shown beside their live camera.
+- 👨‍👩‍👧 **Same room:** everyone squeezes in on one device.
+- 💞 **Pose packs:** ideas for each shot (half-hearts, leaning in, a kiss blown
+  across), with a guide line where the two photos meet.
+- 🎨 **Design studio:** both people pick a template, colours and decorations,
+  and the design syncs live between their screens.
+- 🖨️ **Santa's printer:** an animated printer prints the finished strip, ready to
+  download at print quality.
+- 🔒 **Private by default:** no accounts, no ads, no trackers. Photos are deleted
+  24 hours after you finish.
+
+### 🖼️ A look inside
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/booth.jpg" alt="The booth on the home page" width="280" /><br /><sub>🏠 The booth on the home page</sub></td>
+    <td align="center"><img src="docs/images/live-countdown.jpg" alt="Live shared countdown" width="280" /><br /><sub>⏱️ Live shared countdown</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/santa-printer.jpg" alt="Santa's printer" width="240" /><br /><sub>🖨️ Santa's printer</sub></td>
+    <td align="center"><img src="docs/images/photo-strip.jpg" alt="A finished photo strip" width="150" /><br /><sub>🎞️ A finished photo strip</sub></td>
+  </tr>
+</table>
+
+<sub>The people in these pictures are drawn illustrations, used for demo recordings.</sub>
+
+## 🧠 Technical highlights
+
+- ⚡ **Real-time across two devices.** Video goes peer-to-peer over **WebRTC**.
+  The connection setup, countdown and pose controls travel over **Supabase
+  Realtime**, end-to-end encrypted with **AES-GCM**. Either person can start the
+  countdown, and the first one wins, so both screens stay in step. Each device
+  captures its *own* camera at full quality, not a blurry video-call frame. If
+  video can't connect on a strict network, the shared countdown still works, and
+  if Realtime is down the app falls back to polling.
+- 🎞️ **Canvas photo compositor.** The strip is drawn on a `<canvas>`, not
+  screenshotted. One renderer draws the live preview and the print-size
+  download (1920×3705 px), across 6 templates.
+- 🔐 **Security first.** Row Level Security blocks all direct database access.
+  The service-role key stays on the server only. Access tokens are stored as
+  SHA-256 hashes. Uploads are checked by their real file bytes, and booth photos
+  are re-encoded, which strips EXIF and GPS data. Strict security headers are
+  set. A script of **48 automated checks** attacks the running app like an
+  outsider would.
+- 🗑️ **Data that really disappears.** Photos are deleted 24 hours after a
+  photoshoot ends. At closing, everything is wiped by three separate mechanisms
+  (a Vercel cron job, a wipe on the next visit, and a `pg_cron` job inside
+  Postgres), so the promise holds even if one of them fails.
+- 🎵 **No audio files.** Every sound, from the countdown beeps to the shutter,
+  bells, printer whirr and a music-box waltz, is synthesised live with the
+  Web Audio API.
+- 💬 **Friendly errors.** Clear, festive messages for a blocked or missing
+  camera, expired links, a booth that's already full, failed uploads (with retry
+  per photo) and going offline.
+- 🧩 **Modern stack.** Next.js 16 App Router, React 19 with the React Compiler,
+  TypeScript, Tailwind CSS 4 and Framer Motion.
+
+## 🚀 From idea to launch
+
+| | Stage | What I did |
+|---|---|---|
+| 🛠️ | **Build** | Designed and built the full app: UI, API, database, real-time video and security |
+| 👀 | **Tease** | Posted a 20-second "coming soon" sneak-peek video and a 7-slide "unwrap the surprise" carousel |
+| 🎬 | **Promote** | Made a 50-second promo video from real recordings of the app, in 9:16 and 16:9, built with Remotion and Playwright |
+| 🎉 | **Launch** | Went live on **Monday 14 December 2026**, with launch posts on Instagram and LinkedIn |
+| 💬 | **Listen** | Asked users for feedback in comments and DMs |
+| 🌙 | **Close** | Closed early on **17 December**, with an apology on the site and all data wiped as promised |
+
+## 🧰 Tech stack
+
+| Area | Tools |
+|---|---|
+| 🖥️ Frontend | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Framer Motion, Lucide |
+| ⚙️ Backend | Next.js route handlers, Supabase (Postgres, Storage, Realtime) |
+| 📡 Real-time | WebRTC (peer-to-peer video), Realtime Broadcast, Web Crypto (AES-GCM) |
+| 🎨 Media | Canvas 2D compositor, Web Audio API |
+| ☁️ Hosting | Vercel (with cron jobs), Supabase `pg_cron` |
+| 🎬 Marketing | Remotion, Playwright, ffmpeg |
+
+## 👤 About me
+
+Hi, I'm **Karan Patel**, a developer from New Zealand 🇳🇿. I like building
+things that bring people closer together and that feel good to use. Thanks for
+taking a look! 🙌
+
+© 2026 Karan Patel NZ. All rights reserved. See [LICENSE](LICENSE).
+
+---
+
+# 🧑‍💻 Developer guide
+
+Everything below is for running and maintaining the project.
+
+## 🚀 Quick start
 
 ```bash
 npm install
@@ -38,7 +142,7 @@ Without Supabase keys the app runs in **demo mode**: the whole journey works,
 but only inside one browser (open the invitation link in a second tab). A banner
 says so on every page. **Cross-device sessions need Supabase.**
 
-## Connecting Supabase (required for two devices)
+## 🗄️ Connecting Supabase (required for two devices)
 
 1. Create a project at [supabase.com](https://supabase.com).
 2. In **SQL Editor**, run [`supabase/schema.sql`](supabase/schema.sql). It creates
@@ -62,7 +166,7 @@ says so on every page. **Cross-device sessions need Supabase.**
 in the SQL Editor (or the whole `schema.sql` again — both are safe to re-run
 and keep your data).
 
-### Testing on two devices
+### 📱 Testing on two devices
 
 Browsers only allow cameras on `https://` or `localhost`. To use a phone on your
 local network, either:
@@ -75,7 +179,7 @@ If the camera isn't available, every pose offers **Upload instead**.
 
 ---
 
-## Data lifetime and the 17 December closing
+## 🗑️ Data lifetime and the 17 December closing
 
 | What | When it's deleted (photos **and** data) |
 |---|---|
@@ -124,7 +228,7 @@ even before the files are physically removed.
   "Closing soon" sign. After closing every page shows the "Closed — see you
   next Christmas" sign.
 
-## Live together mode
+## 📹 Live together mode
 
 Pick **Live together** on `/create`. Person A gets a link straight away
 (no need to shoot first); when Person B opens it and joins, both land on the
@@ -164,7 +268,7 @@ NEXT_PUBLIC_TURN_CREDENTIAL=…
 These are visible to the browser by design (WebRTC needs them), so use
 credentials limited to TURN, ideally short-lived ones.
 
-## The journey (take turns)
+## 💌 The journey (take turns)
 
 | Step | Route | What happens |
 |---|---|---|
@@ -181,7 +285,7 @@ credentials limited to TURN, ideally short-lived ones.
 Each column is labelled from the viewer's perspective (you on the left), while
 the final strip always places Person A on the left and Person B on the right.
 
-## Photo strips
+## 🎞️ Photo strips
 
 The compositor (`src/lib/compose/`) draws everything on a `<canvas>` — it is
 not a screenshot of the page. The same function renders the live preview at
@@ -196,7 +300,7 @@ side-by-side strip). Download as PNG or JPEG.
 - **Customise:** background colour (template swatches or any colour),
   snowflakes / fairy lights / ornaments / sparkles, names, date, message
 
-## Project structure
+## 📁 Project structure
 
 ```text
 src/
@@ -213,7 +317,7 @@ src/
 supabase/schema.sql
 ```
 
-## Security model
+## 🔐 Security model
 
 - RLS is **enabled on every table with no policies**, so the public (anon /
   publishable) key can't read or write any data. All data access goes through
@@ -251,7 +355,7 @@ supabase/schema.sql
 - Realtime broadcasts on `booth:<id>` carry no data — only "something
   changed" — and clients refetch through the API.
 
-### Run the security checks yourself
+### 🧪 Run the security checks yourself
 
 ```bash
 npm run dev                                       # in one terminal
@@ -264,7 +368,7 @@ type spoofing, oversized uploads, joining a full booth, cross-site requests,
 headers, direct database/storage access and deletion — and cleans up after
 itself.
 
-### Before going public
+### ✅ Before going public
 
 - **Rate limiting:** there's none built in. On Vercel, add a firewall rate
   rule for `POST /api/sessions` and `/photos` (or use Upstash Ratelimit) so
@@ -275,20 +379,20 @@ itself.
 - Optionally set `LIVE_SIGNALING_SECRET` (any long random string) so the
   live-video key isn't derived from the service-role key.
 
-## Sound
+## 🎵 Sound
 
 All sounds (countdown, shutter, chimes, bells, printer whirr and an original
 music-box waltz) are synthesised with the Web Audio API — no audio files. Music
 never autoplays; toggle it and sound effects from the header.
 
-## Error handling
+## 💬 Error handling
 
 Friendly, festive messages for: camera denied / missing / busy / insecure
 context, invalid or expired invitations, a booth that's already full,
 unfinished photo sessions, upload failures (per-photo retry), going offline
 (banner + auto-refresh on reconnect), and a missing Supabase configuration.
 
-## Scripts
+## 📜 Scripts
 
 ```bash
 npm run dev     # development server
