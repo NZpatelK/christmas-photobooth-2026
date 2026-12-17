@@ -14,9 +14,7 @@
 ![WebRTC](https://img.shields.io/badge/WebRTC-333333?logo=webrtc&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
 
-🔗 **[christmas-photobooth-2026.vercel.app](https://christmas-photobooth-2026.vercel.app/)**
-<br />
-<sub>🌙 A seasonal pop-up: it ran from 14 to 17 December 2026 and has now closed, with every photo wiped as promised.</sub>
+🌙 <sub>A seasonal pop-up that ran from 14 to 17 December 2026. It's now closed, and every photo was wiped as promised.</sub>
 
 </div>
 
